@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "terim": "HTML",
+    "kategori": "İşaretleme Dili",
+    "aciklama": "Web sayfalarının yapısal iskeletini ve içeriğini oluşturan standart işaretleme dilidir.",
+    "ornek": "<article>İçerik</article>"
+  },
+  {
+    "id": 2,
+    "terim": "JSON",
+    "kategori": "Veri Formatı",
+    "aciklama": "Sunucu ile tarayıcı arasında hafif ve okunabilir veri alışverişi sağlayan anahtar-değer tabanlı formattır.",
+    "ornek": "{\"durum\": \"basarili\"}"
+  },
+  {
+    "id": 3,
+    "terim": "CSS",
+    "kategori": "Stil Dili",
+    "aciklama": "HTML ile oluşturulan web sayfalarının renk, yazı tipi, yerleşim ve görünüm özelliklerini düzenleyen dildir.",
+    "ornek": "body { background-color: #ffffff; }"
+  },
+  {
+    "id": 4,
+    "terim": "DOM",
+    "kategori": "Web Standartları",
+    "aciklama": "Tarayıcının bir HTML belgesini JavaScript ile erişilip değiştirilebilen nesneler ağacı olarak modellemesidir.",
+    "ornek": "document.getElementById('baslik')"
+  },
+  {
+    "id": 5,
+    "terim": "HTTP",
+    "kategori": "Ağ Protokolü",
+    "aciklama": "İstemci (tarayıcı) ile web sunucusu arasında veri ve belge alışverişini sağlayan temel uygulama katmanı protokolüdür.",
+    "ornek": "GET /index.html HTTP/1.1"
+  },
+  {
+    "id": 6,
+    "terim": "HTTPS",
+    "kategori": "Ağ Güvenliği",
+    "aciklama": "HTTP protokolünün TLS/SSL şifrelemesi ile güvenli hale getirilmiş biçimidir.",
+    "ornek": "https://bozok.edu.tr/"
+  },
+  {
+    "id": 7,
+    "terim": "API",
+    "kategori": "Yazılım Mimarisi",
+    "aciklama": "Farklı yazılım bileşenlerinin veya istemci ile sunucunun belirli kurallar çerçevesinde veri alışverişi yapmasını sağlayan arayüzdür.",
+    "ornek": "https://developer.mozilla.org/en-US/search-index.json"
+  },
+  {
+    "id": 8,
+    "terim": "Fetch API",
+    "kategori": "JavaScript",
+    "aciklama": "Tarayıcıda sayfa yenilenmeden arka planda asenkron HTTP istekleri göndermek ve yanıtları işlemek için kullanılan modern arayüzdür.",
+    "ornek": "fetch('kavramlar.json').then(res => res.json())"
+  },
+  {
+    "id": 9,
+    "terim": "AJAX",
+    "kategori": "Web Geliştirme",
+    "aciklama": "Web sayfasının tamamını yeniden yüklemeden arka planda sunucuyla veri alışverişi yaparak arayüzü dinamik güncelleyen yaklaşımdır.",
+    "ornek": "XMLHttpRequest veya fetch() kullanımı"
+  },
+  {
+    "id": 10,
+    "terim": "SSR (Server-Side Rendering)",
+    "kategori": "Render Mimarisi",
+    "aciklama": "Web sayfasının HTML içeriğinin sunucu tarafında oluşturulup tarayıcıya hazır belge olarak gönderilmesi yöntemidir.",
+    "ornek": "ASP.NET veya PHP ile sunucuda üretilen HTML"
+  },
+  {
+    "id": 11,
+    "terim": "CSR (Client-Side Rendering)",
+    "kategori": "Render Mimarisi",
+    "aciklama": "Sayfa içeriğinin sunucudan çekilen ham JSON verileri kullanılarak tarayıcıda JavaScript aracılığıyla oluşturulmasıdır.",
+    "ornek": "React veya Vue ile dinamik DOM oluşturma"
+  },
+  {
+    "id": 12,
+    "terim": "Semantik HTML",
+    "kategori": "İşaretleme Dili",
+    "aciklama": "Sayfa bölümlerinin anlamını ve görevini tarayıcılara ve arama motorlarına açıkça bildiren anlamlı HTML5 etiketlerinin kullanımıdır.",
+    "ornek": "<header>, <nav>, <main>, <article>, <footer>"
+  }
+]
