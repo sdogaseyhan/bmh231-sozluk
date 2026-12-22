@@ -3,83 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BMH231 Kavram Sözlüğü - Sare Doğa Seyhan</title>
+  <title>BMH231 Web Programlama Kavram Sözlüğü</title>
   <link rel="stylesheet" href="stil.css">
+  <script src="betik.js" defer></script>
 </head>
 <body>
-
   <header class="ust-bilgi">
     <h1>BMH231 Web Programlama Kavram Sözlüğü</h1>
     <p>Web programlama dersi kapsamında öğrendiğim temel kavramları, tanımları ve örnekleri bir araya getirdiğim sözlük sayfası.</p>
-    <p class="hazirlayan">Hazırlayan: Sare Doğa Seyhan</p>
+    <p><strong>Hazırlayan:</strong> Sare Doğa Seyhan</p>
   </header>
 
   <section class="filtre-alani" aria-label="Arama ve hafta filtreleri">
-    <div class="arama-kutusu">
-      <label for="kavram-ara">Kavram Ara:</label>
-      <input type="search" id="kavram-ara" name="arama" placeholder="Terim veya tanım yaz...">
+    <div class="arama-satiri">
+      <label for="arama-kutusu"><strong>Kavram Ara:</strong></label>
+      <input type="text" id="arama-kutusu" placeholder="Terim veya tanım yaz...">
     </div>
-    <div class="hafta-butonlari" role="group" aria-label="Hafta seçimi">
-      <button type="button">Tümü</button>
-      <button type="button">Hafta 3</button>
-      <button type="button">Hafta 4</button>
-      <button type="button">Hafta 5</button>
-      <button type="button">Hafta 6</button>
-      <button type="button">Hafta 7</button>
-      <button type="button">Hafta 8</button>
-      <button type="button">Hafta 9</button>
-      <button type="button">Hafta 10</button>
-      <button type="button">Hafta 11</button>
+
+    <div class="hafta-dugmeleri" id="hafta-dugmeleri">
+      <button type="button" class="hafta-dugme secili" data-hafta="tumu">Tümü</button>
+      <button type="button" class="hafta-dugme" data-hafta="3">Hafta 3</button>
+      <button type="button" class="hafta-dugme" data-hafta="4">Hafta 4</button>
+      <button type="button" class="hafta-dugme" data-hafta="5">Hafta 5</button>
+      <button type="button" class="hafta-dugme" data-hafta="6">Hafta 6</button>
+      <button type="button" class="hafta-dugme" data-hafta="7">Hafta 7</button>
+      <button type="button" class="hafta-dugme" data-hafta="8">Hafta 8</button>
+      <button type="button" class="hafta-dugme" data-hafta="9">Hafta 9</button>
+      <button type="button" class="hafta-dugme" data-hafta="10">Hafta 10</button>
+      <button type="button" class="hafta-dugme" data-hafta="11">Hafta 11</button>
     </div>
+
+    <p id="durum-bilgisi" class="durum-bilgisi">Kavramlar yükleniyor...</p>
   </section>
 
-  <main class="sozluk-izgarasi">
-    <article class="terim-karti">
-      <h2>HTML <span class="ing-karsilik">HyperText Markup Language</span></h2>
-      <p class="hafta-rozeti">Hafta 3</p>
-      <p>Web sayfalarının yapısal iskeletini ve içeriğini oluşturan standart işaretleme dilidir.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> &lt;article&gt;İçerik&lt;/article&gt;</p>
-    </article>
-
-    <article class="terim-karti">
-      <h2>HTTP <span class="ing-karsilik">Hypertext Transfer Protocol</span></h2>
-      <p class="hafta-rozeti">Hafta 3</p>
-      <p>İstemci (tarayıcı) ile web sunucusu arasında veri ve belge alışverişini sağlayan temel uygulama katmanı protokolüdür.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> GET /index.html HTTP/1.1</p>
-    </article>
-
-    <article class="terim-karti">
-      <h2>CSS <span class="ing-karsilik">Cascading Style Sheets</span></h2>
-      <p class="hafta-rozeti">Hafta 5</p>
-      <p>HTML ile oluşturulan web sayfalarının renk, yazı tipi, yerleşim ve görünüm özelliklerini düzenleyen dildir.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> body { background-color: #ffffff; }</p>
-    </article>
-
-    <article class="terim-karti">
-      <h2>Semantik HTML <span class="ing-karsilik">Semantic HTML</span></h2>
-      <p class="hafta-rozeti">Hafta 5</p>
-      <p>Sayfa bölümlerinin anlamını ve görevini tarayıcılara ve arama motorlarına açıkça bildiren anlamlı HTML5 etiketlerinin kullanımıdır.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;footer&gt;</p>
-    </article>
-
-    <article class="terim-karti">
-      <h2>JSON <span class="ing-karsilik">JavaScript Object Notation</span></h2>
-      <p class="hafta-rozeti">Hafta 7</p>
-      <p>Sunucu ile tarayıcı arasında hafif ve okunabilir veri alışverişi sağlayan anahtar-değer tabanlı formattır.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> {"durum": "basarili"}</p>
-    </article>
-
-    <article class="terim-karti">
-      <h2>SSR <span class="ing-karsilik">Server-Side Rendering</span></h2>
-      <p class="hafta-rozeti">Hafta 10</p>
-      <p>Web sayfasının HTML içeriğinin sunucu tarafında oluşturulup tarayıcıya hazır belge olarak gönderilmesi yöntemidir.</p>
-      <p class="kullanim-ornegi"><strong>Örnek:</strong> ASP.NET veya PHP ile sunucuda üretilen HTML</p>
-    </article>
-  </main>
+  <main id="kavram-listesi" class="sozluk-izgarasi" aria-live="polite"></main>
 
   <footer class="alt-bilgi">
-    <p>BMH231 Web Programlama | Öğrenci No: 16008125046 | 2026</p>
+    <p>BMH231 Web Programlama Final Projesi &copy; 2026 - Sare Doğa Seyhan (16008125046)</p>
   </footer>
-
 </body>
 </html>
