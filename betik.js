@@ -1,21 +1,55 @@
 const kavramListesiAlani = document.getElementById("kavram-listesi");
 const durumBilgisi = document.getElementById("durum-bilgisi");
+const aramaKutusu = document.getElementById("arama-kutusu");
+const haftaDugmeleri = document.querySelectorAll(".hafta-dugme");
 
 let tumKavramlar = [];
+let seciliHafta = "tumu";
+
+function metniDuzenle(metin) {
+  return String(metin)
+    .toLocaleLowerCase("tr-TR")
+    .trim();
+}
+
+function filtrele() {
+  const arama = metniDuzenle(aramaKutusu.value);
+
+  const filtrelenmisListe = tumKavramlar.filter((kavram) => {
+    const aramaUyuyor =
+      metniDuzenle(kavram.terim).includes(arama) ||
+      metniDuzenle(kavram.ingilizce).includes(arama) ||
+      metniDuzenle(kavram.tanim).includes(arama) ||
+      metniDuzenle(kavram.ornek).includes(arama);
+
+    const haftaUyuyor =
+      seciliHafta === "tumu" ||
+      String(kavram.hafta) === seciliHafta;
+
+    return aramaUyuyor && haftaUyuyor;
+  });
+
+  kartlariCiz(filtrelenmisListe);
+}
 
 function kartlariCiz(liste) {
   kavramListesiAlani.innerHTML = "";
 
+  durumBilgisi.textContent = `${liste.length} kavram gösteriliyor`;
+
   if (liste.length === 0) {
-    durumBilgisi.textContent = "Aramanıza uygun kavram yok.";
+    const mesaj = document.createElement("p");
+    mesaj.className = "sonuc-yok";
+    mesaj.textContent = "Aramanıza uygun kavram yok.";
+
+    kavramListesiAlani.appendChild(mesaj);
     return;
   }
 
-  durumBilgisi.textContent = `${liste.length} kavram gösteriliyor`;
-
-  liste.forEach((kavram) => {
+  liste.forEach((kavram, index) => {
     const kart = document.createElement("article");
     kart.className = "kavram-karti";
+    kart.style.animationDelay = `${Math.min(index * 0.05, 0.5)}s`;
 
     const baslik = document.createElement("h2");
     baslik.textContent = kavram.terim;
@@ -54,19 +88,51 @@ function kartlariCiz(liste) {
   });
 }
 
+// ARAMA İŞLEVİ
+aramaKutusu.addEventListener("input", filtrele);
+
+// HAFTA FİLTRELEME
+haftaDugmeleri.forEach((buton) => {
+  buton.addEventListener("click", () => {
+    haftaDugmeleri.forEach((digerButon) => {
+      digerButon.classList.remove("secili");
+      digerButon.setAttribute("aria-pressed", "false");
+    });
+
+    buton.classList.add("secili");
+    buton.setAttribute("aria-pressed", "true");
+
+    seciliHafta = buton.dataset.hafta;
+
+    filtrele();
+  });
+});
+
+// JSON DOSYASINI YÜKLE
 async function kavramlariYukle() {
   durumBilgisi.textContent = "Kavramlar yükleniyor...";
+
   try {
     const yanit = await fetch("kavramlar.json");
+
     if (!yanit.ok) {
       throw new Error(`HTTP ${yanit.status}`);
     }
+
     tumKavramlar = await yanit.json();
-    kartlariCiz(tumKavramlar);
+
+    filtrele();
   } catch (hata) {
-    durumBilgisi.textContent = "Kavramlar yüklenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.";
+    durumBilgisi.textContent = "Kavramlar yüklenirken bir hata oluştu.";
     console.error("Veri yükleme hatası:", hata);
   }
 }
+
+haftaDugmeleri.forEach((buton) => {
+  buton.setAttribute(
+    "aria-pressed",
+    buton.classList.contains("secili") ? "true" : "false"
+  );
+});
 
 kavramlariYukle();
