@@ -205,3 +205,80 @@ body {
 }
 
 /* KAVRAM K
+/* TEMA DÜĞMESİ */
+
+.tema-dugme {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(168, 85, 247, 0.16);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tema-dugme:hover {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* AÇIK TEMA DEĞİŞKENLERİ */
+
+body.acik-tema {
+  --bg: #f6f2ff;
+  --bg-secondary: #ece5ff;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-hover: rgba(247, 241, 255, 0.96);
+  --primary: #7e22ce;
+  --primary-light: #6b21a8;
+  --secondary: #7c3aed;
+  --text: #1f1630;
+  --text-muted: #524468;
+  --border: rgba(126, 34, 206, 0.22);
+  --shadow: 0 10px 28px rgba(88, 28, 135, 0.1);
+}
+
+body.acik-tema .ust-bilgi h1 {
+  background: linear-gradient(90deg, #3b0764, #7e22ce, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.acik-tema #arama-kutusu {
+  background: #ffffff;
+  color: #1f1630;
+}
+
+body.acik-tema .hafta-dugme {
+  background: rgba(126, 34, 206, 0.08);
+  color: #4c1d95;
+}
+
+body.acik-tema .kavram-karti h2 {
+  color: #1f1630;
+}
+
+body.acik-tema .ornek-kutusu {
+  background: #f3ecff;
+  color: #2e1f47;
+}
+
+body.acik-tema .ornek-kutusu code {
+  color: #5b21b6;
+}
+
+@media (max-width: 600px) {
+  .tema-dugme {
+    position: static;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+}
