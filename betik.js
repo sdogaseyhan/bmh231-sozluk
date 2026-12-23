@@ -2,6 +2,7 @@ const kavramListesiAlani = document.getElementById("kavram-listesi");
 const durumBilgisi = document.getElementById("durum-bilgisi");
 const aramaKutusu = document.getElementById("arama-kutusu");
 const haftaDugmeleri = document.querySelectorAll(".hafta-dugme");
+const temaDugme = document.getElementById("tema-dugme");
 
 let tumKavramlar = [];
 let seciliHafta = "tumu";
@@ -107,6 +108,15 @@ haftaDugmeleri.forEach((buton) => {
     filtrele();
   });
 });
+
+// TEMA DEĞİŞTİRME
+if (temaDugme) {
+  temaDugme.addEventListener("click", () => {
+    document.body.classList.toggle("acik-tema");
+    const acikMi = document.body.classList.contains("acik-tema");
+    temaDugme.textContent = acikMi ? "🌙 Koyu Tema" : "☀️ Açık Tema";
+  });
+}
 
 // JSON DOSYASINI YÜKLE
 async function kavramlariYukle() {
